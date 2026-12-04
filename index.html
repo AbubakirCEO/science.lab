@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182b">
+<meta name="description" content="8-B sinf uchun interaktiv kimyo taqdimoti: Tuproq va suvni ionli birikmalardan tozalash.">
+<title>WINTER SCIENCE | 8-B</title>
+
+<style>
+:root{
+  --bg:#061426;
+  --panel:rgba(13,35,59,.82);
+  --line:rgba(151,220,255,.22);
+  --cyan:#77e5ff;
+  --blue:#368cff;
+  --white:#f1f9ff;
+  --muted:#b5c9dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+#snow{
+  position:fixed;top:0;left:0;width:100%;
+  height:20vh;pointer-events:none;z-index:20;
+}
+.aurora{
+  position:fixed;inset:-30%;
+  z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(ellipse at 20% 20%,#155b8760,transparent 40%),
+   radial-gradient(ellipse at 80% 30%,#2454a750,transparent 42%),
+   radial-gradient(ellipse at 50% 90%,#087b9360,transparent 45%);
+  filter:blur(35px);
+  animation:aurora 16s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  to{transform:translate(5%,4%) scale(1.12)}
+}
+#photo{
+  position:fixed;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:.20;z-index:-1;
+  transition:opacity .5s;
+}
+#shade{
+  position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(130deg,#061426eF,#061b32d9,#071629f2);
+}
+.app{
+  width:100%;height:100dvh;
+  display:flex;flex-direction:column;
+}
+header{
+  height:66px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:0 22px;
+  border-bottom:1px solid var(--line);
+  background:#061426c9;backdrop-filter:blur(16px);
+}
+.brand{
+  font-size:17px;font-weight:900;letter-spacing:2px;
+  color:var(--cyan);
+  text-shadow:0 0 18px #42cfff;
+}
+.brand small{
+  display:block;font-size:9px;color:#c4d9ed;
+  letter-spacing:3px;margin-top:3px;
+}
+.header-actions{display:flex;gap:8px}
+.control{
+  background:#153553aa;color:white;
+  border:1px solid var(--line);
+  border-radius:10px;padding:9px 13px;
+}
+.control:hover,.control:focus-visible{
+  border-color:var(--cyan);
+  box-shadow:0 0 14px #45cfff50;
+}
+main{flex:1;min-height:0;position:relative}
+.slide{
+  display:none;width:100%;height:100%;
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:clamp(18px,4vw,48px);
+  animation:appear .45s ease;
+}
+.slide.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.content{
+  max-width:1180px;min-height:100%;
+  margin:auto;display:flex;flex-direction:column;
+  justify-content:center;gap:20px;
+}
+.cover{text-align:center;align-items:center}
+.eyebrow{
+  color:var(--cyan);font-size:12px;
+  letter-spacing:4px;font-weight:bold;
+}
+h1{
+  font-size:clamp(34px,7vw,76px);
+  line-height:1.05;margin:0;
+  text-shadow:0 0 30px #4dcfff66;
+}
+h2{
+  font-size:clamp(25px,4vw,43px);
+  margin:0;color:#d9f5ff;
+}
+h3{margin:0 0 10px;color:var(--cyan)}
+p,li{
+  font-size:clamp(15px,1.6vw,19px);
+  line-height:1.7;color:#d4e4f2;
+}
+.subtitle{
+  max-width:800px;color:#bdeaff;
+  font-size:clamp(17px,2.3vw,24px);
+}
+.glass{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:19px;padding:clamp(17px,2.5vw,28px);
+  backdrop-filter:blur(14px);
+  box-shadow:0 12px 50px #0003,inset 0 1px #ffffff12;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tag{
+  display:inline-block;border:1px solid #6bdfff66;
+  padding:6px 11px;border-radius:30px;
+  color:#a9edff;font-size:12px;
+}
+.big-number{
+  font-size:42px;font-weight:900;color:var(--cyan);
+}
+ul{padding-left:22px}
+li{margin:7px 0}
+.model{
+  width:100%;height:clamp(260px,45vh,490px);
+  border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;background:#061426;
+}
+.model iframe{width:100%;height:100%;border:0}
+.model-caption{font-size:12px;color:#a8bfd2}
+.model-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.model-card{min-width:0}
+.model-card h3{font-size:17px}
+.members{
+  display:flex;flex-wrap:wrap;gap:10px;
+  justify-content:center;
+}
+.members span{
+  padding:10px 15px;border:1px solid var(--line);
+  border-radius:12px;background:#153653a8;
+}
+footer{
+  height:66px;flex-shrink:0;
+  display:flex;align-items:center;gap:12px;
+  padding:0 20px;
+  background:#061426eF;border-top:1px solid var(--line);
+}
+#progressTrack{
+  flex:1;height:4px;background:#ffffff18;
+  border-radius:9px;overflow:hidden;
+}
+#progress{
+  width:10%;height:100%;background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+}
+#counter{font-size:12px;color:#c4d9ed;min-width:54px}
+footer button{min-width:42px}
+#toast{
+  position:fixed;bottom:85px;left:50%;
+  transform:translateX(-50%);
+  background:#14395b;border:1px solid var(--cyan);
+  border-radius:12px;padding:12px 18px;
+  z-index:60;display:none;
+}
+#toast.show{display:block}
+#presenter{
+  position:fixed;right:18px;bottom:83px;
+  width:min(340px,calc(100vw - 36px));
+  z-index:40;
+}
+#presenter[hidden]{display:none}
+.presenter-box{
+  background:#0b233bee;border:1px solid #70dfff66;
+  border-radius:17px;padding:16px;
+  box-shadow:0 12px 45px #0008;
+  backdrop-filter:blur(18px);
+}
+.presenter-controls{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:8px;margin-top:12px;
+}
+.presenter-controls button{padding:10px}
+.setting{margin-top:12px}
+.setting label{font-size:12px;color:#c7e2f2}
+.setting input{width:100%;accent-color:var(--cyan)}
+#admin{
+  display:none;position:fixed;inset:0;
+  background:#000b;z-index:80;
+  align-items:center;justify-content:center;padding:18px;
+}
+#admin.open{display:flex}
+.admin-box{
+  width:min(470px,100%);max-height:85vh;
+  overflow:auto;background:#0b233b;
+  border:1px solid var(--cyan);border-radius:18px;padding:22px;
+}
+.member-row{
+  display:flex;gap:8px;align-items:center;
+  margin:9px 0;
+}
+.member-row span{flex:1;overflow-wrap:anywhere}
+.admin-box input{
+  width:100%;padding:12px;border-radius:9px;
+  background:#07182b;color:white;border:1px solid var(--line);
+}
+.danger{border-color:#ff7777;color:#ffaaaa}
+.hidden{display:none!important}
+@media(max-width:700px){
+  header{height:58px;padding:0 10px}
+  .brand{font-size:14px}
+  .brand small{font-size:8px}
+  .header-actions{gap:4px}
+  .control{padding:8px;font-size:12px}
+  .slide{padding:17px 14px}
+  .grid,.grid.three,.model-grid{
+    grid-template-columns:1fr;
+  }
+  footer{height:60px;padding:0 9px;gap:7px}
+  footer .control{padding:8px 10px}
+  #presenter{right:9px;bottom:68px}
+}
+@media(min-width:1400px){
+  .content{max-width:1450px}
+  .slide{padding:4vh 5vw}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="aurora"></div>
+<img id="photo" alt="" aria-hidden="true">
+<div id="shade"></div>
+<canvas id="snow"></canvas>
+
+<div class="app">
+<header>
+  <div class="brand" id="brand">
+    WINTER SCIENCE
+    <small>INTERACTIVE CHEMISTRY • 8-B</small>
+  </div>
+  <div class="header-actions">
+    <button class="control" id="presenterToggle">Ovoz</button>
+    <button class="control" id="snowToggle">Qor</button>
+    <button class="control" id="fullBtn">To‘liq ekran</button>
+  </div>
+</header>
+
+<main id="slides">
+
+<section class="slide active" data-title="Bosh sahifa"
+ data-photo="https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1800&q=80">
+ <div class="content cover">
+  <span class="eyebrow">8-B SINF • KIMYO FANIDAN LOYIHA</span>
+  <h1>TUPROQ VA SUVNI<br>IONLI BIRIKMALARDAN<br>TOZALASH</h1>
+  <p class="subtitle">Tabiat, kimyo va zamonaviy tozalash texnologiyalari</p>
+  <span class="tag">WINTER SCIENCE — INTERACTIVE EDITION</span>
+  <div class="glass" style="width:min(850px,100%)">
+   <h3>Loyiha jamoasi</h3>
+   <div class="members" id="memberHero">
+    <span>Abubakir Abdug‘aniyev</span>
+    <span>Mufassal Usmonova</span>
+    <span>Shoxruxbek Orifjonov</span>
+    <span>E’zoza Abdiqahhorova</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-title="Muammo va maqsad"
+ data-photo="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">01 • KIRISH</span>
+  <h2>Muammo va loyihaning maqsadi</h2>
+  <div class="grid">
+   <article class="glass">
+    <h3>Muammo</h3>
+    <p>Tuproq va suvga turli mineral tuzlar, nitratlar va boshqa ionli moddalar tushishi mumkin. Ularning ortiqcha miqdori tabiat muvozanatiga salbiy ta’sir qiladi.</p>
+   </article>
+   <article class="glass">
+    <h3>Maqsad</h3>
+    <p>Ionli birikmalarning xususiyatlarini tushunish va suvni hamda tuproqni muhofaza qilishda qo‘llanadigan tozalash usullarini o‘rganish.</p>
+   </article>
+  </div>
+  <div class="glass">
+   <h3>Asosiy savol</h3>
+   <p>Ionli birikmalarni aniqlash, kamaytirish va ularning tabiatga ta’sirini qanday nazorat qilish mumkin?</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-title="Tuproq qatlamlari"
+ data-photo="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">02 • TUPROQ</span>
+  <h2>Tuproq tarkibi va qatlamlari</h2>
+  <div class="grid">
+   <div class="glass">
+    <p>Tuproq tarkibida mineral zarrachalar, organik moddalar, suv, havo va turli ionlar mavjud.</p>
+    <ul>
+     <li>Yuqori qatlam — chirindi va organik moddalar.</li>
+     <li>O‘rta qatlam — minerallar va loy zarrachalari.</li>
+     <li>Quyi qatlam — ona jins va mineral birikmalar.</li>
+    </ul>
+    <p>Ionlarning bir qismi tuproq eritmasida erigan holda bo‘ladi, ayrimlari esa zarrachalar yuzasiga birikadi.</p>
+   </div>
+   <div>
+    <div class="model">
+     <iframe loading="lazy" allowfullscreen
+      title="Layers of Soil 3D modeli"
+      src="https://sketchfab.com/models/87c643b964e34ad2a67a57a55327eef2/embed?autostart=0&ui_theme=dark"></iframe>
+    </div>
+    <p class="model-caption">Layers of Soil — Sketchfab interaktiv ko‘ruvchisi. Mualliflik va foydalanish shartlari model sahifasida.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-title="Ionli birikmalar"
+ data-photo="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">03 • KIMYOVIY ASOS</span>
+  <h2>Ionli birikmalar nima?</h2>
+  <div class="grid">
+   <div class="glass">
+    <h3>Ionlar</h3>
+    <p>Ion — elektron yo‘qotish yoki qabul qilish natijasida elektr zaryadiga ega bo‘lgan zarracha.</p>
+    <p><b>Musbat ion:</b> kation.</p>
+    <p><b>Manfiy ion:</b> anion.</p>
+    <p>Misollar: Na⁺, Ca²⁺, Cl⁻, NO₃⁻.</p>
+   </div>
+   <div class="glass">
+    <h3>Natriy xlorid</h3>
+    <p>Osh tuzi NaCl natriy va xlorid ionlaridan tashkil topgan ionli birikmadir.</p>
+    <p>Suvda eriganda ionlarga ajraladi:</p>
+    <p><b>NaCl → Na⁺ + Cl⁻</b></p>
+   </div>
+  </div>
+  <div class="model">
+   <iframe loading="lazy" allowfullscreen title="H2O Molecule 3D"
+    src="https://sketchfab.com/models/e181944932084b5db4d5b625a5e9b10/embed?autostart=0&ui_theme=dark"></iframe>
+  </div>
+  <p class="model-caption">H₂O molekulasi — Sketchfab 3D ko‘ruvchisi.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Tuzlarning erishi"
+ data-photo="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">04 • ERISH JARAYONI</span>
+  <h2>Tuzlar suvda qanday eriydi?</h2>
+  <div class="grid">
+   <div class="glass">
+    <h3>Jarayon</h3>
+    <p>Suv molekulalari qutbli tuzilishga ega. Ular ayrim ionli kristallarning ionlari bilan ta’sirlashib, ionlarning eritmaga o‘tishiga yordam beradi.</p>
+    <p>Bu jarayon gidratlanish deb ataladi.</p>
+   </div>
+   <div class="glass">
+    <h3>Misol</h3>
+    <p>NaCl kristalli suvda eriganda natriy va xlorid ionlari eritmaga tarqaladi.</p>
+    <p>Erigan tuzni oddiy tindirish bilan to‘liq ajratib bo‘lmaydi.</p>
+   </div>
+  </div>
+  <div class="model">
+   <iframe loading="lazy" allowfullscreen title="Salt dissolving in water 3D"
+    src="https://sketchfab.com/models/246f79155c424e4ba22c9ae50532a81d/embed?autostart=0&ui_theme=dark"></iframe>
+  </div>
+  <p class="model-caption">Salt Dissolving in Water — interaktiv 3D model.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Tozalash usullari"
+ data-photo="https://images.unsplash.com/photo-1581093458791-9d42e3c9f5b2?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">05 • TOZALASH TEXNOLOGIYALARI</span>
+  <h2>Ionli birikmalarni kamaytirish usullari</h2>
+  <div class="grid three">
+   <article class="glass">
+    <h3>Ion almashinish</h3>
+    <p>Maxsus ion almashinuvchi materiallar suvdagi ayrim ionlarni boshqa ionlarga almashtiradi.</p>
+   </article>
+   <article class="glass">
+    <h3>Membranali filtrlash</h3>
+    <p>Maxsus membranalar suvdagi ko‘plab erigan ionlar miqdorini kamaytirishga yordam beradi.</p>
+   </article>
+   <article class="glass">
+    <h3>Adsorbsiya</h3>
+    <p>Ba’zi moddalar ifloslantiruvchi zarrachalarni o‘z yuzasida ushlab qolishi mumkin.</p>
+   </article>
+   <article class="glass">
+    <h3>Cho‘ktirish</h3>
+    <p>Ayrim ionlar tegishli sharoitda kam eriydigan birikmaga aylantirilib ajratiladi.</p>
+   </article>
+   <article class="glass">
+    <h3>Biologik usullar</h3>
+    <p>Mikroorganizmlar ayrim ifloslantiruvchi moddalarni o‘zgartirishda qatnashadi.</p>
+   </article>
+   <article class="glass">
+    <h3>Tuproqni tiklash</h3>
+    <p>Monitoring, ifloslanish manbasini to‘xtatish va mos meliorativ choralar muhim.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-title="Suv filtri"
+ data-photo="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">06 • SUVNI FILTRLASH</span>
+  <h2>Suv filtrlari qanday ishlaydi?</h2>
+  <div class="grid">
+   <div class="glass">
+    <p>Oddiy mexanik filtr qum, zang va boshqa muallaq zarrachalarni ushlab qolishi mumkin.</p>
+    <p>Ammo erigan ionlarni har doim ham olib tashlay olmaydi.</p>
+    <p>Shuning uchun filtr turi suvdagi ifloslantiruvchi modda tahliliga qarab tanlanadi.</p>
+   </div>
+   <div class="model">
+    <iframe loading="lazy" allowfullscreen title="Water Filter 3D"
+     src="https://sketchfab.com/models/a015fe3690884ae3af89481588073944/embed?autostart=0&ui_theme=dark"></iframe>
+   </div>
+  </div>
+  <p class="model-caption">Water Filter — Sketchfab 3D ko‘ruvchisi.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Teskari osmos"
+ data-photo="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">07 • MEMBRANA TEXNOLOGIYASI</span>
+  <h2>Teskari osmos va UV tozalash</h2>
+  <div class="grid">
+   <div class="glass">
+    <h3>Teskari osmos</h3>
+    <p>Bosim yordamida suv maxsus yarim o‘tkazuvchan membranadan o‘tkaziladi. Ko‘plab erigan tuzlar va boshqa moddalar ajratiladi.</p>
+    <h3>Ultrabinafsha nurlanish</h3>
+    <p>UV tizimlari mikroorganizmlarni zararsizlantirish uchun ishlatilishi mumkin. Ular erigan tuzlarni olib tashlamaydi.</p>
+   </div>
+   <div class="model">
+    <iframe loading="lazy" allowfullscreen title="RO Water Filter System 3D"
+     src="https://sketchfab.com/models/645dc166e0fb4f0e8330ae5714c8b64b6/embed?autostart=0&ui_theme=dark"></iframe>
+   </div>
+  </div>
+  <p class="model-caption">RO Product Water Filter System With UV — Sketchfab ko‘ruvchisi.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Yomg‘ir suvi"
+ data-photo="https://images.unsplash.com/photo-1519692933481-e162a57d6721?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">08 • SUV RESURSLARI</span>
+  <h2>Yomg‘ir suvini yig‘ish</h2>
+  <div class="grid">
+   <div class="glass">
+    <p>Yomg‘ir suvini yig‘ish suv resurslarini tejashga yordam berishi mumkin.</p>
+    <ul>
+     <li>Yig‘ish yuzasi toza saqlanishi kerak.</li>
+     <li>Dastlabki oqimni ajratish foydali.</li>
+     <li>Suv sifati tekshirilishi zarur.</li>
+     <li>Ichimlik uchun faqat tegishli tozalash va laboratoriya nazoratidan so‘ng foydalaniladi.</li>
+    </ul>
+   </div>
+   <div class="model">
+    <iframe loading="lazy" allowfullscreen title="Rain Water Collector 3D"
+     src="https://sketchfab.com/models/02e6bb4187324e32bbb641ff14748f57/embed?autostart=0&ui_theme=dark"></iframe>
+   </div>
+  </div>
+  <p class="model-caption">Rain Water Collector — Sketchfab ko‘ruvchisi.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Laboratoriya"
+ data-photo="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">09 • ILMIY TAHLIL</span>
+  <h2>Laboratoriya va suv sifatini nazorat qilish</h2>
+  <div class="grid">
+   <div class="glass">
+    <h3>Asosiy ko‘rsatkichlar</h3>
+    <ul>
+     <li>pH — muhitning kislotalilik darajasi.</li>
+     <li>Elektr o‘tkazuvchanlik — erigan ionlar haqida umumiy ma’lumot.</li>
+     <li>TDS — umumiy erigan moddalar miqdorining taxminiy ko‘rsatkichi.</li>
+     <li>Laboratoriya tahlili — muayyan ionlarni aniqlash.</li>
+    </ul>
+    <p>Har bir ko‘rsatkich suvning to‘liq xavfsizligini yakka holda isbotlamaydi.</p>
+   </div>
+   <div class="model">
+    <iframe loading="lazy" allowfullscreen title="Laboratory Glassware 3D"
+     src="https://sketchfab.com/models/e153992eea284af7a6e86603c716648a8/embed?autostart=0&ui_theme=dark"></iframe>
+   </div>
+  </div>
+  <p class="model-caption">Laboratory Glassware — Sketchfab ko‘ruvchisi.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Xulosa va manbalar"
+ data-photo="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800&q=80">
+ <div class="content">
+  <span class="eyebrow">10 • YAKUNIY XULOSA</span>
+  <h2>Xulosa</h2>
+  <div class="glass">
+   <p>Tuproq va suvdagi ionli birikmalar tabiiy jarayonlarning bir qismi hisoblanadi. Muammo ularning miqdori ortib, ekologik muvozanatga zarar yetkazganda yuzaga keladi.</p>
+   <p>Tozalash usuli ifloslantiruvchi moddaning turiga va miqdoriga qarab tanlanishi kerak. Laboratoriya nazorati, suvni tejash va tuproqni muhofaza qilish muhim ahamiyatga ega.</p>
+  </div>
+  <div class="glass">
+   <h3>Foydalanilgan ilmiy manbalar</h3>
+   <ul>
+    <li>US EPA — Drinking Water Research and Regulations: epa.gov</li>
+    <li>WHO — Guidelines for Drinking-water Quality: who.int</li>
+    <li>USGS — Water Science School: usgs.gov</li>
+    <li>OpenStax Chemistry — Kimyo asoslari: openstax.org</li>
+    <li>Sketchfab — 3D modellar, har bir modelning mualliflik sahifasi.</li>
+   </ul>
+  </div>
+  <h2 style="text-align:center">E’TIBORINGIZ UCHUN RAHMAT</h2>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <button class="control" id="prevBtn">Oldingi</button>
+ <div id="progressTrack"><div id="progress"></div></div>
+ <span id="counter">01 / 10</span>
+ <button class="control" id="menuBtn">Menyu</button>
+ <button class="control" id="nextBtn">Keyingi</button>
+</footer>
+</div>
+
+<div id="presenter" hidden>
+ <div class="presenter-box">
+  <h3>Ovozli taqdimotchi</h3>
+  <div id="speechStatus" aria-live="polite">Tayyor</div>
+  <div class="presenter-controls">
+   <button class="control" id="speakStart">Boshlash</button>
+   <button class="control" id="speakPause">Pauza</button>
+   <button class="control" id="speakResume">Davom ettirish</button>
+   <button class="control" id="speakStop">To‘xtatish</button>
+   <button class="control" id="speakNext">Keyingi slayd</button>
+  </div>
+  <div class="setting">
+   <label for="speechRate">O‘qish tezligi</label>
+   <input id="speechRate" type="range" min=".65" max="1.35" step=".05" value="1">
+  </div>
+  <div class="setting">
+   <label for="speechVolume">Ovoz balandligi</label>
+   <input id="speechVolume" type="range" min="0" max="1" step=".05" value="1">
+  </div>
+  <button class="control" id="voiceClose" style="width:100%;margin-top:12px">Yopish</button>
+ </div>
+</div>
+
+<div id="admin">
+ <div class="admin-box">
+  <h3>Jamoa boshqaruvi</h3>
+  <div id="memberList"></div>
+  <hr style="border-color:#ffffff22">
+  <input id="newMember" placeholder="Yangi a'zo ismi">
+  <button class="control" id="addMember" style="margin-top:10px">A'zo qo‘shish</button>
+  <button class="control danger" id="resetMembers">Ro‘yxatni tiklash</button>
+  <button class="control" id="closeAdmin">Yopish</button>
+ </div>
+</div>
+
+<div id="toast" role="status"></div>
+<script src="./site.js" defer></script>
+</body>
+</html>
